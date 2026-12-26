@@ -4,463 +4,376 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Habiba Khaled — AI & Full-Stack Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --surface: #fffdf9;
+      --ink: #1e1b18;
+      --muted: #5d554d;
+      --accent: #6e1f2d;
+      --accent-soft: #f2e5e8;
+      --border: #e3dcd0;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(30, 27, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 242, 235, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 16px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.08em; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); background: var(--surface); cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* Hero */
+    .hero { padding: 64px 0 44px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 36px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; background: var(--accent-soft);
+      color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    h1 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.08; margin-bottom: 12px; }
+    .subtitle { font-size: 1.12rem; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+    .lead { color: var(--muted); max-width: 58ch; margin-bottom: 24px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .inline-links { display: flex; gap: 18px; font-size: 0.9rem; color: var(--muted); flex-wrap: wrap; }
+    .inline-links a { text-decoration: underline; text-underline-offset: 4px; }
+
+    .profile-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 20px; box-shadow: var(--shadow); text-align: center;
+    }
+    .avatar-frame {
+      width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: #141824; margin-bottom: 16px;
+    }
+    .avatar-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 28%; display: block; }
+    .profile-name { font-weight: 700; font-size: 1.05rem; }
+    .profile-meta { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    .section-head { margin-bottom: 28px; }
+    h2 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 6px; }
+    .section-sub { color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+    }
+    .tag { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .card h3 { font-size: 1.12rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Certificates */
+    .cert-thumb {
+      border-radius: 14px; padding: 18px;
+      background: linear-gradient(135deg, #fbf7f0 0%, #efe6d8 100%);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .cert-org { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; }
+    .cert-title { font-weight: 700; font-size: 1rem; color: var(--ink); }
+    .cert-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; font-size: 0.85rem; font-weight: 700; }
+    .cert-btn { color: var(--accent); background: none; border: none; padding: 0; font: inherit; cursor: pointer; text-transform: uppercase; letter-spacing: 0.06em; }
+    .cert-link { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+    .note-pill {
+      display: inline-block; margin-top: 14px; padding: 10px 16px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 0.88rem; color: var(--muted);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(20, 17, 15, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--surface); border-radius: 20px; max-width: 820px; width: 100%;
+      padding: 24px; border: 1px solid var(--border); max-height: 90vh; overflow: auto;
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .modal-box img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: none; }
+    .modal-fallback { padding: 18px; border-radius: 12px; background: var(--bg); color: var(--muted); font-size: 0.92rem; }
+
+    footer { padding: 36px 0 54px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
-
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#hero" class="logo">HABIBA<span>.KHALED</span></a>
-      <nav class="nav-links" id="navLinks">
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">HABIBA.KHALED</a>
+      <nav class="nav-links">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#experience">Experience</a>
         <a href="#certificates">Certificates</a>
-        <a href="#contact" class="btn-nav">Contact</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <a class="btn btn-primary" href="#contact">Contact</a>
     </div>
   </header>
 
-  <!-- 01. HERO -->
-  <section id="hero" class="hero">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <span class="badge-dot">• Open to Internships &amp; Collaborations</span>
-        <p class="eyebrow">AI &amp; Full-Stack Portfolio</p>
-        <h1>Habiba <span>Khaled</span></h1>
-        <p class="subtitle">LLM &amp; RAG Systems / Full-Stack &amp; Data Engineering</p>
-        <p class="intro">
-          Building practical Retrieval-Augmented Generation assistants, semantic pipelines,
-          and clean web applications focused on real-world impact.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View My Work →</a>
-          <a href="https://ai-portfolio-hub-umber.vercel.app" target="_blank" class="btn btn-outline">Live AI Hub</a>
-        </div>
-        <div class="social-row">
-          <a href="https://github.com/1habibakhaled0/habiba-portfolio" target="_blank" aria-label="GitHub">GitHub</a>
-          <a href="https://github.com/1habibakhaled0/habiba-portfolio" target="_blank" aria-label="Portfolio Repo">Portfolio Repo</a>
-          <a href="mailto:1habibakhaled0@gmail.com" aria-label="Email">Email</a>
-        </div>
-      </div>
-      <div class="hero-photo-wrap">
-        <div class="photo-card">
-          <div class="avatar-monogram">HK</div>
-          <p class="photo-caption">Habiba Khaled Shaban Mohamed Maray</p>
-          <span class="photo-sub">10th of Ramadan, Egypt</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02. ABOUT ME -->
-  <section id="about" class="section alt-bg">
-    <div class="container">
-      <div class="section-head">
-        <h2>About <span>Me</span></h2>
-        <p>Focused on LLM workflows, applied machine learning, and shipping clean products.</p>
-      </div>
-      <div class="about-grid">
-        <div class="card about-bio">
-          <h3>Profile</h3>
-          <p>
-            I build end-to-end AI assistants, RAG pipelines, and full-stack web interfaces.
-            My work centers on turning unstructured documents, research papers, and datasets into
-            reliable, usable tools.
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Open to Internships &amp; Collaborations</div>
+          <div class="kicker">AI &amp; Full-Stack Portfolio</div>
+          <h1>Habiba Khaled</h1>
+          <div class="subtitle">LLM &amp; RAG Systems / Full-Stack &amp; Data Engineering</div>
+          <p class="lead">
+            Building practical Retrieval-Augmented Generation assistants, semantic pipelines, and clean web applications focused on real-world impact.
           </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">View My Work →</a>
+            <a class="btn" href="#certificates">Certificates</a>
+          </div>
+          <div class="inline-links">
+            <a href="https://github.com/1habibakhaled0" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/1habibakhaled0/habiba-portfolio" target="_blank" rel="noreferrer">Portfolio Repo</a>
+            <a href="#contact">Email</a>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar-frame">
+            <!-- غيّري src إلى avatar.jpg لو رفعتي صورة بورتريه مقصوصة في الجذر -->
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"
+              data-local-fallback="WhatsApp Image 2026-12-26 at 7.50.00 PM.jpeg"
+              alt="Habiba Khaled"
+              onerror="this.onerror=null; this.src='avatar.jpg';"
+            />
+          </div>
+          <div class="profile-name">Habiba Khaled Shaban Mohamed Maray</div>
+          <div class="profile-meta">Innovation University · FCIT (AI Major) · Egypt</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About Me</h2>
+          <p class="section-sub">Focused on LLM workflows, applied machine learning, ontologies, and shipping clean products.</p>
+        </div>
+        <div class="card">
           <p>
-            I collaborate across engineering and research teams to ship structured prototypes,
-            document system architectures, and integrate modern AI tooling into everyday workflows.
+            Undergraduate Artificial Intelligence student at Innovation University (FCIT) with hands-on experience in NLP/Transformers, Flask &amp; web interfaces, OWL ontology modeling in Protégé, data analysis, and IEEE-formatted research collaboration.
           </p>
-          <div class="academic-box">
-            <strong>Focus Area:</strong> Applied AI, LLM/RAG Engineering, Data Analysis &amp; Full-Stack Web.
-          </div>
-        </div>
-        <div class="about-side">
-          <div class="stats-grid">
-            <div class="stat-box"><strong>10+</strong><span>Core Skills</span></div>
-            <div class="stat-box"><strong>4</strong><span>Featured Builds</span></div>
-            <div class="stat-box"><strong>10</strong><span>Credentials</span></div>
-            <div class="stat-box"><strong>126h</strong><span>LLM Internship</span></div>
-          </div>
-          <div class="card mini-card">
-            <h4>Interests</h4>
-            <p>RAG Architectures, LLM Agents, Explainable AI (XAI), Data Visualization, Web Systems.</p>
-          </div>
-          <div class="card mini-card">
-            <h4>Goals</h4>
-            <p>Contribute to production AI/full-stack teams building fast, grounded, user-centric software.</p>
-          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 03. SKILLS & TECHNOLOGIES -->
-  <section id="skills" class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>Skills &amp; <span>Technologies</span></h2>
-        <p>Grouped by practical usage across projects and experiments.</p>
-      </div>
-      <div class="skills-grid">
-        <div class="card skill-group">
-          <h3>&gt;_ Languages</h3>
-          <div class="skill-row"><span>Python</span><span class="lvl adv">Advanced</span></div>
-          <div class="skill-row"><span>C++</span><span class="lvl inter">Intermediate</span></div>
-          <div class="skill-row"><span>SQL</span><span class="lvl inter">Intermediate</span></div>
-          <div class="skill-row"><span>HTML / CSS / JS</span><span class="lvl inter">Intermediate</span></div>
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>Core Skills</h2>
+          <p class="section-sub">Tools and stacks used across academic and applied engineering work.</p>
         </div>
-        <div class="card skill-group">
-          <h3>⚡ Frameworks &amp; AI Stack</h3>
-          <div class="skill-row"><span>RAG &amp; LangChain</span><span class="lvl inter">Intermediate</span></div>
-          <div class="skill-row"><span>Transformers &amp; Hugging Face</span><span class="lvl inter">Intermediate</span></div>
-          <div class="skill-row"><span>Streamlit &amp; Flask</span><span class="lvl inter">Intermediate</span></div>
-          <div class="skill-row"><span>FAISS, Pandas &amp; NumPy</span><span class="lvl learn">Applied</span></div>
-        </div>
-        <div class="card skill-group">
-          <h3>🛠 Tools &amp; Platforms</h3>
-          <div class="skill-row"><span>Git &amp; GitHub</span><span class="lvl adv">Applied</span></div>
-          <div class="skill-row"><span>Kaggle &amp; Vercel</span><span class="lvl inter">Applied</span></div>
-          <div class="skill-row"><span>Cisco Packet Tracer</span><span class="lvl inter">Lab</span></div>
-          <div class="skill-row"><span>Protégé (OWL) &amp; draw.io</span><span class="lvl learn">Academic</span></div>
-        </div>
-        <div class="card skill-group">
-          <h3>💬 Collaboration &amp; Languages</h3>
-          <div class="skill-row"><span>Arabic</span><span class="lvl adv">Native</span></div>
-          <div class="skill-row"><span>English</span><span class="lvl inter">B2</span></div>
-          <div class="skill-row"><span>Technical Writing</span><span class="lvl inter">IEEE / SRS</span></div>
-          <div class="skill-row"><span>Team Delivery</span><span class="lvl adv">Collaborative</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04. FEATURED PROJECTS -->
-  <section id="projects" class="section alt-bg">
-    <div class="container">
-      <div class="section-head">
-        <h2>Featured <span>Projects</span></h2>
-        <p>Filter by track to inspect builds and research deliverables.</p>
-      </div>
-      <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="ai">AI &amp; Data</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="research">Research</button>
-      </div>
-      <div class="projects-grid">
-        <article class="card project-card" data-category="ai">
-          <div class="project-thumb thumb-ai">StudyMate-AI</div>
-          <div class="project-body">
-            <div class="meta">AI &amp; Data · 2026 · Solo</div>
-            <h3>StudyMate-AI</h3>
-            <p>Retrieval-Augmented Generation assistant designed to ground LLM responses in study materials with fast retrieval.</p>
-            <div class="chip-wrap">
-              <span class="chip">Python</span>
-              <span class="chip">RAG</span>
-              <span class="chip">LLMs</span>
-              <span class="chip">FAISS</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/1habibakhaled0/StudyMate-AI" target="_blank">Source code</a>
-            </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="tag">AI &amp; NLP</div>
+            <h3>LLMs, RAG &amp; XAI</h3>
+            <p>Transformers, LangChain, semantic retrieval, SHAP explainability, and Python ML notebooks.</p>
           </div>
-        </article>
-
-        <article class="card project-card" data-category="web">
-          <div class="project-thumb thumb-web">AI Portfolio Hub</div>
-          <div class="project-body">
-            <div class="meta">Web · 2026 · Live</div>
-            <h3>AI Portfolio Hub</h3>
-            <p>Deployed portfolio hub featuring GitHub skill sync, achievement management, and an interactive AI Twin endpoint.</p>
-            <div class="chip-wrap">
-              <span class="chip">Next.js</span>
-              <span class="chip">Supabase</span>
-              <span class="chip">Gemini API</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/1habibakhaled0/habiba-portfolio" target="_blank">Source code</a>
-              <a href="https://ai-portfolio-hub-umber.vercel.app" target="_blank">Live demo</a>
-            </div>
+          <div class="card">
+            <div class="tag">Web &amp; Data</div>
+            <h3>Full-Stack &amp; Analytics</h3>
+            <p>HTML, CSS, JavaScript, Python Flask, pandas, NumPy, SQL/Oracle, and GitHub Pages/Vercel deployments.</p>
           </div>
-        </article>
+          <div class="card">
+            <div class="tag">Systems &amp; Modeling</div>
+            <h3>Ontologies &amp; Networking</h3>
+            <p>Protégé (OWL), draw.io architecture &amp; UML diagrams, Linux fundamentals, and Cisco Packet Tracer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <article class="card project-card" data-category="research">
-          <div class="project-thumb thumb-res">Organ Matching</div>
-          <div class="project-body">
-            <div class="meta">Research · May 2026 · Team</div>
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Selected Projects</h2>
+          <p class="section-sub">End-to-end systems, research papers, and decision tools.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="tag">Ontology + AI</div>
+            <h3>Football Tactical Decision System</h3>
+            <p>Three-person team project combining an OWL ontology in Protégé (formations, positions, players) with a Python backend and web UI.</p>
+          </div>
+          <div class="card">
+            <div class="tag">Full-Stack</div>
+            <h3>EAFC26 Scouting Web App</h3>
+            <p>Deployed scouting interface backed by a Flask API and pandas querying EAFC26-Men.csv with complete SRS &amp; UML documentation.</p>
+          </div>
+          <div class="card">
+            <div class="tag">IEEE Research</div>
             <h3>Hospital Organ Matching System</h3>
-            <p>Co-authored IEEE-formatted research paper structuring compatibility workflows and analytical decision criteria.</p>
-            <div class="chip-wrap">
-              <span class="chip">IEEE</span>
-              <span class="chip">Data Analysis</span>
-              <span class="chip">Architecture</span>
-            </div>
+            <p>Co-authored IEEE-formatted research paper addressing priority matching workflows and system architecture.</p>
           </div>
-        </article>
-
-        <article class="card project-card" data-category="ai research">
-          <div class="project-thumb thumb-xai">XAI &amp; SHAP</div>
-          <div class="project-body">
-            <div class="meta">AI &amp; Data · April 2026 · Team</div>
-            <h3>Explainable AI with SHAP</h3>
-            <p>Co-authored IEEE-formatted research exploring feature attribution and interpretability across ML models.</p>
-            <div class="chip-wrap">
-              <span class="chip">XAI</span>
-              <span class="chip">SHAP</span>
-              <span class="chip">ML</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05. EDUCATION -->
-  <section id="education" class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>My <span>Education</span></h2>
-        <p>My academic journey and current field of study.</p>
-      </div>
-      <div class="edu-showcase-card">
-        <div class="edu-showcase-top">
-          <div class="edu-icon-box">✦</div>
-          <div>
-            <div class="edu-eyebrow">UNDERGRADUATE PROGRAM · ACTIVE</div>
-            <h3>Innovation University</h3>
-            <p class="edu-faculty">Faculty of Computers and Information Technology (FCIT)</p>
-          </div>
-        </div>
-        <div class="edu-meta-grid">
-          <div class="edu-meta-item"><span>Major</span><strong>Artificial Intelligence (AI)</strong></div>
-          <div class="edu-meta-item"><span>Degree Status</span><strong>Undergraduate (In Progress)</strong></div>
-          <div class="edu-meta-item"><span>Location</span><strong>10th of Ramadan, Egypt</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06. EXPERIENCE & ACTIVITIES -->
-  <section id="experience" class="section alt-bg">
-    <div class="container">
-      <div class="section-head">
-        <h2>Experience &amp; <span>Activities</span></h2>
-        <p>Community events, developer conferences, and collaborative engineering teams.</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item left">
-          <div class="timeline-dot">🌐</div>
           <div class="card">
-            <div class="meta">Dec 19, 2026 · Conference</div>
-            <h3>DevFest Cairo 2026 Attendee</h3>
-            <p class="org">Google Developer Groups (GDG) Cairo · The GrEEK Campus</p>
-            <p>Participated in Egypt's largest DevFest edition (5,000+ developers, 73 sessions &amp; labs, 81 speakers).</p>
-          </div>
-        </div>
-        <div class="timeline-item right">
-          <div class="timeline-dot">🚀</div>
-          <div class="card">
-            <div class="meta">2026 · Community</div>
-            <h3>GDGOC Innovation University</h3>
-            <p class="org">Developer Community Participant</p>
-            <p>Actively participated in hands-on workshops on AI-assisted coding and career preparation at Google.</p>
-          </div>
-        </div>
-        <div class="timeline-item left">
-          <div class="timeline-dot">🛡️</div>
-          <div class="card">
-            <div class="meta">2026 · Participation</div>
-            <h3>Cyber Inno</h3>
-            <p class="org">Program / Event Participant</p>
-            <p>Contributed and actively participated in Cyber Inno activities (participation completed; certificate not issued by organizers).</p>
-          </div>
-        </div>
-        <div class="timeline-item right">
-          <div class="timeline-dot">🤝</div>
-          <div class="card">
-            <div class="meta">2026 · Research</div>
-            <h3>Collaborative IEEE Co-Author</h3>
-            <p class="org">Multi-Author Research Teams</p>
-            <p>Co-authored and formatted technical papers on organ matching workflows and SHAP explainability.</p>
+            <div class="tag">Explainable AI</div>
+            <h3>XAI with SHAP Analysis</h3>
+            <p>Co-authored IEEE research study interpreting model predictions for transparent decision-making.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 07. ALL CERTIFICATES & CREDENTIALS -->
-  <section id="certificates" class="section alt-bg">
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <h2>Education</h2>
+          <p class="section-sub">Academic foundation and technical benchmarks.</p>
+        </div>
+        <div class="card">
+          <div class="tag">B.Sc. Candidate</div>
+          <h3>Innovation University — Faculty of Computing &amp; Information Technology (AI Major)</h3>
+          <p>Coursework in AI, Database Systems (Oracle Academy), Computer Networking (Cisco CCNA), Operating Systems, Software Engineering, and Web Development.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <h2>Experience &amp; Activities</h2>
+          <p class="section-sub">Community leadership, conferences, and technical training.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="tag">Leadership</div>
+            <h3>CyberInno Club — Vice of Event</h3>
+            <p>Organized cybersecurity community initiatives and technical sessions at Innovation University.</p>
+          </div>
+          <div class="card">
+            <div class="tag">Community &amp; Training</div>
+            <h3>DevFest Cairo 2026 &amp; GDGOC Innovation University</h3>
+            <p>Active participant in developer conferences, AI-assisted coding workshops, and LLM training cohorts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <div class="container">
+        <div class="section-head">
+          <h2>Certificates &amp; Credentials</h2>
+          <p class="section-sub">Interactive credential viewer linked to your <code>certificates/</code> folder.</p>
+        </div>
+        <div class="grid-3" id="certsGrid"></div>
+        <div class="note-pill">Cyber Inno: Active participation recorded (no certificate issued)</div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
     <div class="container">
-      <div class="section-head">
-        <h2>Certificates &amp; <span>Credentials</span></h2>
-        <p>Click any certificate card to view it in full resolution.</p>
-      </div>
-
-      <h3 class="cert-group-title">Current Term &amp; Form-Ready Credentials</h3>
-      <div class="cert-visual-grid">
-        <button type="button" class="cert-visual-card" data-img="certificates/devfest-2026.jpg" data-title="DevFest Cairo 2026 — Certificate of Attendance (ID: DF26-ATT-789BCBB602)">
-          <div class="cert-thumb-wrap"><img src="certificates/devfest-2026.jpg" alt="DevFest Cairo 2026 Certificate" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">DevFest Cairo 2026</span>
-            <strong>Google Developer Groups Cairo</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-        <button type="button" class="cert-visual-card" data-img="certificates/gdgoc-vibe-coding.jpg" data-title="GDGOC — Vibe Coding with Google AI Tools">
-          <div class="cert-thumb-wrap"><img src="certificates/gdgoc-vibe-coding.jpg" alt="GDGOC Vibe Coding" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">GDGOC (1/2)</span>
-            <strong>Vibe Coding with Google AI Tools</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-        <button type="button" class="cert-visual-card" data-img="certificates/gdgoc-career-google.jpg" data-title="GDGOC — How to Prepare for a Career at Google">
-          <div class="cert-thumb-wrap"><img src="certificates/gdgoc-career-google.jpg" alt="GDGOC Career at Google" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">GDGOC (2/2)</span>
-            <strong>How to Prepare for a Career at Google</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-        <button type="button" class="cert-visual-card" data-img="certificates/edrak-llm-internship.jpg" data-title="Edrak For AI — Large Language Model Internship (126 hrs)">
-          <div class="cert-thumb-wrap"><img src="certificates/edrak-llm-internship.jpg" alt="Edrak For AI Internship" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">Edrak For AI</span>
-            <strong>LLM Internship (126 Hours)</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-      </div>
-
-      <h3 class="cert-group-title">Foundations &amp; Prior Technical Credentials</h3>
-      <div class="cert-visual-grid">
-        <button type="button" class="cert-visual-card" data-img="certificates/world-bank-dataviz.jpg" data-title="World Bank Group — Fundamentals of Data Visualization">
-          <div class="cert-thumb-wrap"><img src="certificates/world-bank-dataviz.jpg" alt="World Bank Data Viz" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">World Bank</span>
-            <strong>Fundamentals of Data Visualization</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-        <button type="button" class="cert-visual-card" data-img="certificates/saylor-prdv200.jpg" data-title="Saylor Academy — PRDV200: Communicating with Data">
-          <div class="cert-thumb-wrap"><img src="certificates/saylor-prdv200.jpg" alt="Saylor PRDV200" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">Saylor Academy</span>
-            <strong>PRDV200: Communicating with Data</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-        <button type="button" class="cert-visual-card" data-img="certificates/oracle-db-foundations.jpg" data-title="Oracle Academy — Database Foundations">
-          <div class="cert-thumb-wrap"><img src="certificates/oracle-db-foundations.jpg" alt="Oracle Database Foundations" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">Oracle Academy</span>
-            <strong>Database Foundations — English</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-        <button type="button" class="cert-visual-card" data-img="certificates/cisco-ccna-cert.jpg" data-title="Cisco CCNA — Introduction to Networks (Certificate)">
-          <div class="cert-thumb-wrap"><img src="certificates/cisco-ccna-cert.jpg" alt="Cisco CCNA Certificate" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">Cisco CCNA</span>
-            <strong>Introduction to Networks (Cert)</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-        <button type="button" class="cert-visual-card" data-img="certificates/cisco-ccna-completion.jpg" data-title="Cisco CCNA — Course Completion">
-          <div class="cert-thumb-wrap"><img src="certificates/cisco-ccna-completion.jpg" alt="Cisco CCNA Completion" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">Cisco CCNA</span>
-            <strong>Course Completion Credential</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-        <button type="button" class="cert-visual-card" data-img="certificates/redhat-rh104.jpg" data-title="Red Hat — RH104 Linux Fundamentals">
-          <div class="cert-thumb-wrap"><img src="certificates/redhat-rh104.jpg" alt="Red Hat RH104" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">Red Hat</span>
-            <strong>Linux Fundamentals (RH104)</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-        <button type="button" class="cert-visual-card" data-img="certificates/kaggle-data-viz.jpg" data-title="Kaggle Learn — Data Visualization (Oct 24, 2026)">
-          <div class="cert-thumb-wrap"><img src="certificates/kaggle-data-viz.jpg" alt="Kaggle Data Visualization Certificate" loading="lazy" /></div>
-          <div class="cert-visual-foot">
-            <span class="cert-code">Kaggle Learn</span>
-            <strong>Data Visualization (Oct 2026)</strong>
-            <span class="cert-cta">VIEW CERTIFICATE ›</span>
-          </div>
-        </button>
-      </div>
-
-      <div class="cert-notes-strip">
-        <span><strong>Cyber Inno:</strong> Active participation recorded (no certificate issued)</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08. CONTACT -->
-  <section id="contact" class="section alt-bg">
-    <div class="container">
-      <div class="section-head">
-        <h2>Get in <span>Touch</span></h2>
-        <p>Available for internships, AI prototypes, and engineering collaborations.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="card contact-info">
-          <div class="info-item"><strong>Email</strong><span>1habibakhaled0@gmail.com</span></div>
-          <div class="info-item"><strong>GitHub</strong><span>github.com/1habibakhaled0/habiba-portfolio</span></div>
-          <div class="info-item"><strong>Live Hub</strong><span>ai-portfolio-hub-umber.vercel.app</span></div>
-          <div class="info-item"><strong>Location</strong><span>10th of Ramadan, Egypt</span></div>
-        </div>
-        <form class="card contact-form" id="contactForm">
-          <label for="name">Your name</label>
-          <input id="name" type="text" placeholder="Jane Doe" required />
-          <label for="email">Email address</label>
-          <input id="email" type="email" placeholder="name@example.com" required />
-          <label for="message">Message</label>
-          <textarea id="message" rows="4" placeholder="Hi Habiba, I'd like to talk about..." required></textarea>
-          <button type="submit" class="btn btn-primary">Send Message</button>
-          <p id="formStatus" class="form-status"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09. FOOTER -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a href="#hero" class="logo">HABIBA<span>.KHALED</span></a>
-      <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <p>© 2026 Habiba Khaled. All rights reserved.</p>
+      <p>Habiba Khaled · Portfolio built for academic submission · <a href="https://github.com/1habibakhaled0/habiba-portfolio" target="_blank" rel="noreferrer">Repository</a></p>
     </div>
   </footer>
 
-
-  <!-- CERTIFICATE LIGHTBOX MODAL -->
-  <div class="cert-modal" id="certModal" aria-hidden="true">
-    <div class="cert-modal-backdrop" id="certModalBackdrop"></div>
-    <div class="cert-modal-box" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
-      <div class="cert-modal-head">
-        <h3 id="certModalTitle">Certificate Preview</h3>
-        <button type="button" class="cert-modal-close" id="certModalClose" aria-label="Close preview">✕</button>
+  <div class="modal" id="certModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="modalTitle">Certificate</strong>
+        <button class="btn" onclick="closeModal()">Close ✕</button>
       </div>
-      <img id="certModalImg" src="" alt="Certificate preview" />
+      <img id="modalImg" alt="Certificate preview" />
+      <div class="modal-fallback" id="modalFallback">
+        Previewing credential record. If the image file in <code>certificates/</code> has a different extension or space, use the direct link below.
+      </div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    const CERTS = [
+      { org: "DEVFEST CAIRO 2026", title: "Google Developer Groups Cairo", file: "certificates/devfest-2026.jpeg" },
+      { org: "GDGOC (1/2)", title: "Vibe Coding with Google AI Tools", file: "certificates/gdgoc-vibe-coding.jpg" },
+      { org: "GDGOC (2/2)", title: "How to Prepare for a Career at Google", file: "certificates/gdgoc-career-google.jpg" },
+      { org: "EDRAK FOR AI", title: "LLM Internship (126 Hours)", file: "certificates/edrak-llm-internship.jpg" },
+      { org: "WORLD BANK", title: "Fundamentals of Data Visualization", file: "certificates/world-bank-dataviz.jpg" },
+      { org: "SAYLOR ACADEMY", title: "PRDV200: Communicating with Data", file: "certificates/saylor-prdv200.jpg" },
+      { org: "ORACLE ACADEMY", title: "Database Foundations — English", file: "certificates/oracle-db-foundations.jpg" },
+      { org: "CISCO CCNA", title: "Introduction to Networks (Cert)", file: "certificates/cisco-ccna-cert.jpg" },
+      { org: "CISCO CCNA", title: "Course Completion Credential", file: "certificates/cisco-ccna-completion.jpg" },
+      { org: "RED HAT", title: "Linux Fundamentals (RH104)", file: "certificates/redhat-rh104.jpg" },
+      { org: "KAGGLE LEARN", title: "Data Visualization (Oct 2026)", file: "certificates/kaggle-data-viz.jpeg" }
+    ];
+
+    const grid = document.getElementById("certsGrid");
+    CERTS.forEach((c) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="cert-thumb">
+          <span class="cert-org">${c.org}</span>
+          <span class="cert-title">${c.title}</span>
+        </div>
+        <div class="cert-actions">
+          <button class="cert-btn" type="button" onclick="openCert('${c.title.replace(/'/g, "\\'")}', '${c.file}')">VIEW CERTIFICATE ›</button>
+          <a class="cert-link" href="${c.file}" target="_blank" rel="noreferrer">Raw File</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    function openCert(title, file) {
+      const modal = document.getElementById("certModal");
+      const img = document.getElementById("modalImg");
+      const fallback = document.getElementById("modalFallback");
+      document.getElementById("modalTitle").textContent = title;
+      img.style.display = "none";
+      fallback.style.display = "block";
+      img.onload = () => { img.style.display = "block"; fallback.style.display = "none"; };
+      img.onerror = () => { img.style.display = "none"; fallback.style.display = "block"; };
+      img.src = file;
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("certModal").classList.remove("open");
+    }
+  </script>
 </body>
 </html>
